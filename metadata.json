@@ -1,0 +1,6 @@
+{
+  "name": "Dinaro Kitchen",
+  "description": "Modern restaurant ordering app featuring Breakfast, Main Meals, Snacks, and Drinks with an interactive cart, checkout, and conversational AI menu concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
