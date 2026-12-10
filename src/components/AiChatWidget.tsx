@@ -89,45 +89,59 @@ export function AiChatWidget({
       text: trimmed,
     };
 
-    const historyForApi = isRetry
-      ? messages.filter((m) => !m.isError)
-      : [...messages.filter((m) => !m.isError), userMsg];
+      const historyForApi = (
+        isRetry
+          ? messages.filter((m) => !m.isError)
+          : [...messages.filter((m) => !m.isError), userMsg]
+      ).filter((m) => m.id !== 'welcome');
 
-    if (!isRetry) {
-      setMessages((prev) => [...prev.filter((m) => !m.isError), userMsg]);
-      setInput('');
-    } else {
-      setMessages((prev) => prev.filter((m) => !m.isError));
-    }
-
-    setIsLoading(true);
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: historyForApi.map((m) => ({ role: m.role, text: m.text })),
-          cart: cart.map((c) => ({
-            item: { id: c.item.id },
-            quantity: c.quantity,
-            notes: c.notes,
-          })),
-          activeCategory,
-        }),
-      });
-
-      const data = (await response.json()) as {
-        reply?: string;
-        actions?: ClientAction[];
-        suggestedItems?: MenuItem[];
-        actionSummary?: string[];
-        error?: string;
-      };
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Unable to reach the assistant.');
+      if (!isRetry) {
+        setMessages((prev) => [...prev.filter((m) => !m.isError), userMsg]);
+        setInput('');
+      } else {
+        setMessages((prev) => prev.filter((m) => !m.isError));
       }
+
+      setIsLoading(true);
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            messages: historyForApi.map((m) => ({ role: m.role, text: m.text })),
+            cart: cart.map((c) => ({
+              item: { id: c.item.id },
+              quantity: c.quantity,
+              notes: c.notes,
+            })),
+            activeCategory,
+          }),
+        });
+
+        const rawResponseText = await response.text();
+        let data: {
+          reply?: string;
+          actions?: ClientAction[];
+          suggestedItems?: MenuItem[];
+          actionSummary?: string[];
+          error?: string;
+        } = {};
+
+        try {
+          data = rawResponseText ? JSON.parse(rawResponseText) : {};
+        } catch {
+          if (!response.ok) {
+            throw new Error(
+              `Assistant request failed (HTTP ${response.status}). Please try again.`
+            );
+          }
+          throw new Error('Received an unexpected response from the server.');
+        }
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Unable to reach the assistant.');
+        }
 
       if (Array.isArray(data.actions) && data.actions.length > 0) {
         onExecuteActions(data.actions);
@@ -199,16 +213,23 @@ export function AiChatWidget({
   return (
     <section
       aria-label="Big Jojo's Eatery Assistant"
-      className="fixed bottom-4 right-4 z-40 w-[390px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-5rem)] bg-white border border-zinc-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+      className="fixed bottom-4 right-4 z-40 w-[390px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100dvh-5rem)] bg-white border border-zinc-200 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
     >
       <div className="px-4 py-3.5 bg-zinc-900 text-white flex items-center justify-between gap-3 shrink-0">
-        <div>
-          <h2 className="text-sm font-semibold leading-tight">
-            Big Jojo&apos;s Assistant
-          </h2>
-          <p className="text-xs text-zinc-300">
-            Find dishes, recommendations & ordering
-          </p>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <img
+            src="/assets/aistudio/image_712b5e8a.png"
+            alt="Big Jojo's Eatery logo"
+            className="w-8 h-8 rounded-full object-cover shrink-0"
+          />
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold leading-tight truncate">
+              Big Jojo&apos;s Assistant
+            </h2>
+            <p className="text-xs text-zinc-300 truncate">
+              Find dishes, recommendations & ordering
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-1">

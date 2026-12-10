@@ -280,6 +280,13 @@ export default function App() {
           setActiveCategory(action.category);
           setDietaryFilter('All Diets');
           navigateToSection('menu');
+        } else if (action.type === 'SET_DIETARY') {
+          if (
+            DIETARY_FILTERS.includes(action.dietary as DietaryFilter)
+          ) {
+            setDietaryFilter(action.dietary as DietaryFilter);
+            navigateToSection('menu');
+          }
         } else if (action.type === 'SET_SEARCH') {
           setSearchQuery(action.query);
           navigateToSection('menu');
@@ -732,7 +739,12 @@ export default function App() {
 
       <footer className="border-t border-zinc-200 bg-zinc-50 py-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-zinc-500">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/assets/aistudio/image_712b5e8a.png"
+              alt="Big Jojo's Eatery logo"
+              className="w-9 h-9 rounded-full object-cover border border-zinc-200 shrink-0"
+            />
             <span className="font-display text-base font-semibold text-zinc-900">
               Big Jojo&apos;s Eatery
             </span>

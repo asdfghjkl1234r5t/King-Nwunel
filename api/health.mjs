@@ -1,10 +1,6 @@
-import type { IncomingMessage, ServerResponse } from 'node:http';
-import { RESTAURANT_INFO } from '../src/data/menu.ts';
+import { RESTAURANT_INFO } from '../src/data/menuCatalog.mjs';
 
-export default function handler(
-  req: IncomingMessage & { method?: string },
-  res: ServerResponse
-) {
+export default function handler(req, res) {
   if (req.method !== 'GET') {
     res.statusCode = 405;
     res.setHeader('Content-Type', 'application/json');

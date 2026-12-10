@@ -18,9 +18,14 @@ export function Header({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
         <a
           href="#top"
-          className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded-sm"
+          className="inline-flex items-center gap-2.5 font-display text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 rounded-sm"
         >
-          Big Jojo&apos;s Eatery
+          <img
+            src="/assets/aistudio/image_712b5e8a.png"
+            alt="Big Jojo's Eatery logo"
+            className="w-10 h-10 rounded-full object-cover border border-zinc-200 shrink-0"
+          />
+          <span>Big Jojo&apos;s Eatery</span>
         </a>
 
         <nav

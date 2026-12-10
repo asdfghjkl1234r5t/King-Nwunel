@@ -47,6 +47,7 @@ export interface OrderRecord {
 
 export type ClientAction =
   | { type: 'SET_CATEGORY'; category: CategoryFilter }
+  | { type: 'SET_DIETARY'; dietary: string }
   | { type: 'SET_SEARCH'; query: string }
   | { type: 'SCROLL_TO'; section: 'menu' | 'kitchen' }
   | { type: 'ADD_TO_CART'; itemId: string; quantity: number; notes?: string }
